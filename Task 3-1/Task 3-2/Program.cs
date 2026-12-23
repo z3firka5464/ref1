@@ -8,52 +8,80 @@ namespace Task_3_2
     internal static class Program
     {
         /// <summary>
-        /// Запускает ввод чисел и выводит сумму нечётных.
+        /// Управляет вводом чисел и выводит сумму нечётных.
         /// </summary>
         static void Main()
-        {
-            Console.WriteLine("Вводите целые числа. Ввод закончится после третьего чётного числа.");
-
-            if (TryGetOddSum(out long oddSum))
-            {
-                Console.WriteLine($"Сумма нечётных чисел = {oddSum}");
-            }
-        }
-
-        /// <summary>
-        /// Считывает числа и суммирует нечётные до третьего чётного числа.
-        /// </summary>
-        /// <param name="oddSum">Сумма нечётных чисел.</param>
-        /// <returns>Признак успешного завершения ввода.</returns>
-        static bool TryGetOddSum(out long oddSum)
         {
             const int requiredEvenCount = 3;
 
             int evenCount = 0;
-            oddSum = 0;
+            int oddSum = 0;
+
+            Console.WriteLine("Вводите целые числа. Ввод закончится после третьего чётного числа.");
 
             do
             {
-                Console.Write("Введите целое число = ");
-
-                if (!int.TryParse(Console.ReadLine(), out int number))
+                if (!TryReadNumber(out int number))
                 {
                     Console.WriteLine("Ошибка ввода. Нужно ввести целое число типа int.");
-                    return false;
+                    return;
                 }
 
-                if (number % 2 == 0)
+                if (IsEven(number))
                 {
                     evenCount++;
                 }
                 else
                 {
+                    if (!CanAdd(oddSum, number))
+                    {
+                        Console.WriteLine("Текущая сумма нечётных чисел выходит за пределы типа int.");
+                        return;
+                    }
+
                     oddSum += number;
                 }
             }
             while (evenCount < requiredEvenCount);
 
-            return true;
+            Console.WriteLine($"Сумма нечётных чисел = {oddSum}");
+        }
+
+        /// <summary>
+        /// Считывает целое число с клавиатуры.
+        /// </summary>
+        /// <param name="number">Введённое число при успешном чтении.</param>
+        /// <returns>Признак успешного ввода.</returns>
+        static bool TryReadNumber(out int number)
+        {
+            Console.Write("Введите целое число = ");
+            return int.TryParse(Console.ReadLine(), out number);
+        }
+
+        /// <summary>
+        /// Проверяет, делится ли число на два без остатка.
+        /// </summary>
+        /// <param name="number">Проверяемое число.</param>
+        /// <returns>Признак чётности числа.</returns>
+        static bool IsEven(int number)
+        {
+            return number % 2 == 0;
+        }
+
+        /// <summary>
+        /// Проверяет, поместится ли результат сложения в тип int.
+        /// </summary>
+        /// <param name="sum">Текущая сумма.</param>
+        /// <param name="number">Число, которое нужно прибавить.</param>
+        /// <returns>Признак того, что сложение можно выполнить без переполнения.</returns>
+        static bool CanAdd(int sum, int number)
+        {
+            if (number > 0)
+            {
+                return sum <= int.MaxValue - number;
+            }
+
+            return sum >= int.MinValue - number;
         }
     }
 }
