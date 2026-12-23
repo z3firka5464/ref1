@@ -42,7 +42,7 @@ namespace Task_3_2
                     return false;
                 }
 
-                if (number % 3 == 0)
+                if (number % 2 == 0)
                 {
                     evenCount++;
                 }
