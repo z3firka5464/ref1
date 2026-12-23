@@ -8,43 +8,41 @@ namespace Task_3_3
     internal static class Program
     {
         /// <summary>
-        /// Задаёт границы, шаг и функцию для построения таблицы.
+        /// Задаёт границы отрезка и шаг табулирования.
         /// </summary>
         static void Main()
         {
             Console.WriteLine("Таблица значений y = sin(x). Аргумент задан в радианах.");
-            PrintTable(0, Math.PI, Math.PI / 10, GetSine);
+            PrintTable(0, Math.PI, Math.PI / 10);
         }
 
         /// <summary>
-        /// Выводит таблицу значений переданной функции.
+        /// Выводит таблицу значений функции на заданном отрезке.
         /// </summary>
         /// <param name="start">Начало отрезка.</param>
         /// <param name="end">Конец отрезка.</param>
         /// <param name="step">Положительный шаг между точками.</param>
-        /// <param name="function">Функция, значения которой нужно вывести.</param>
-        static void PrintTable(double start, double end, double step, Func<double, double> function)
+        static void PrintTable(double start, double end, double step)
         {
-            const double roundingTolerance = 1e-10;
-            int stepCount = (int)((end - start) / step + roundingTolerance);
+            int stepCount = (int)((end - start) / step);
 
             Console.WriteLine($"{"x",10} {"y",10}");
 
             for (int i = 0; i <= stepCount; i++)
             {
-                double x = Math.Min(start + i * step, end);
-                double y = function(x);
+                double x = start + i * step;
+                double y = GetResult(x);
 
                 Console.WriteLine($"{x,10:F5} {y,10:F5}");
             }
         }
 
         /// <summary>
-        /// Вычисляет синус угла.
+        /// Вычисляет значение функции для заданного аргумента.
         /// </summary>
         /// <param name="x">Угол в радианах.</param>
         /// <returns>Синус угла.</returns>
-        static double GetSine(double x)
+        static double GetResult(double x)
         {
             return Math.Sin(x);
         }
